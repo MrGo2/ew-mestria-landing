@@ -4,1097 +4,667 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EW MestrIA — Data Intelligence para NPL & Real Estate Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    /* ─── Reset & Base ─────────────────────────── */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg-dark: #0a0e17;
-      --bg-card: #111827;
-      --bg-card-hover: #1a2332;
-      --accent: #38bdf8;
-      --accent-dim: #0e7490;
-      --accent-glow: rgba(56, 189, 248, 0.15);
-      --text: #e2e8f0;
-      --text-dim: #94a3b8;
-      --text-bright: #f8fafc;
-      --border: #1e293b;
-      --gradient-1: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-      --gradient-2: linear-gradient(135deg, #0e7490 0%, #6366f1 100%);
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --bg-warm: #f1f5f9;
+      --card: #ffffff;
+      --accent: #0f6fec;
+      --accent-light: #e0efff;
+      --accent-dark: #0a4faa;
+      --purple: #7c3aed;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --text: #1e293b;
+      --text-secondary: #475569;
+      --text-dim: #64748b;
+      --border: #e2e8f0;
+      --border-light: #f1f5f9;
+      --grad: linear-gradient(135deg, #0f6fec 0%, #7c3aed 100%);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow: 0 4px 16px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
+      --r: 14px;
     }
 
     html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
 
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg-dark);
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+    .grad-text { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .label { font-size: 0.78rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
+    .stitle { font-size: 2.4rem; font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 1rem; }
+    .sdesc { font-size: 1.05rem; color: var(--text-secondary); max-width: 620px; line-height: 1.7; }
+    section { padding: 6rem 0; }
+
+    .img-cover { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r); display: block; }
+
+    /* Icon boxes */
+    .icon-box {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .icon-box svg { width: 22px; height: 22px; stroke-width: 1.8; }
+    .icon-box.blue { background: #e0efff; color: #0f6fec; }
+    .icon-box.purple { background: #ede9fe; color: #7c3aed; }
+    .icon-box.green { background: #d1fae5; color: #059669; }
+    .icon-box.amber { background: #fef3c7; color: #d97706; }
+    .icon-box.red { background: #fee2e2; color: #dc2626; }
+    .icon-box.slate { background: #f1f5f9; color: #475569; }
 
-    /* ─── Utilities ─────────────────────────────── */
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    .gradient-text {
-      background: var(--gradient-1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--text-bright);
-      line-height: 1.25;
-      margin-bottom: 1.2rem;
-    }
-
-    .section-subtitle {
-      font-size: 1.1rem;
-      color: var(--text-dim);
-      max-width: 640px;
-      line-height: 1.7;
-    }
-
-    section {
-      padding: 6rem 0;
-    }
-
-    /* ─── Nav ───────────────────────────────────── */
+    /* ─── Nav ────────────────────────────────── */
     nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 1rem 0;
-      background: rgba(10, 14, 23, 0.85);
-      backdrop-filter: blur(20px);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0.8rem 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
+    nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .logo-icon { width: 34px; height: 34px; }
+    .logo-text { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+    .logo-text span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .nav-links { display: flex; gap: 1.8rem; }
+    .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
 
-    nav .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      text-decoration: none;
-    }
-
-    .logo-icon {
-      width: 38px;
-      height: 38px;
-    }
-
-    .logo-text {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--text-bright);
-      letter-spacing: -0.5px;
-    }
-
-    .logo-text span {
-      background: var(--gradient-1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    nav a.nav-link {
-      color: var(--text-dim);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a.nav-link:hover { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    /* ─── Hero ──────────────────────────────────── */
+    /* ─── Hero ───────────────────────────────── */
     .hero {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      padding-top: 5rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 3.5rem; padding-top: 5rem;
     }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -20%;
-      right: -10%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border), transparent);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-    }
-
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      border-radius: 50px;
-      background: var(--accent-glow);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 2rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1rem; border-radius: 50px;
+      background: var(--accent-light); font-size: 0.82rem;
+      color: var(--accent); font-weight: 600; margin-bottom: 1.5rem;
     }
-
     .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 3.8rem);
-      font-weight: 900;
-      line-height: 1.1;
-      color: var(--text-bright);
-      margin-bottom: 1.5rem;
-      max-width: 700px;
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      font-weight: 900; line-height: 1.08; color: var(--text); margin-bottom: 1.3rem;
     }
-
-    .hero p {
-      font-size: 1.2rem;
-      color: var(--text-dim);
-      max-width: 560px;
-      margin-bottom: 2.5rem;
-      line-height: 1.7;
+    .hero p { font-size: 1.12rem; color: var(--text-secondary); max-width: 480px; margin-bottom: 2.2rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem; background: var(--grad); color: #fff;
+      font-weight: 700; font-size: 0.95rem; border-radius: 50px;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(15,111,236,0.25);
     }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,111,236,0.3); }
+    .btn svg { width: 18px; height: 18px; }
+    .hero-img { height: 460px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); }
 
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.9rem 2rem;
-      background: var(--gradient-1);
-      color: var(--bg-dark);
-      font-weight: 700;
-      font-size: 1rem;
-      border-radius: 50px;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
+    /* ─── Problem ────────────────────────────── */
+    .problem { background: var(--bg-alt); }
+    .problem-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; margin-top: 3rem; }
+    .problem-img { height: 380px; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+    .problem-list { list-style: none; display: flex; flex-direction: column; gap: 1.3rem; }
+    .problem-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .problem-item h4 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.15rem; }
+    .problem-item p { font-size: 0.87rem; color: var(--text-dim); line-height: 1.55; }
+
+    /* ─── Pillars ────────────────────────────── */
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .pillar {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r);
+      overflow: hidden; transition: box-shadow 0.3s, transform 0.2s;
     }
-
-    .hero-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.3);
+    .pillar:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .pillar-img { height: 170px; overflow: hidden; }
+    .pillar-body { padding: 1.6rem; }
+    .pillar-num {
+      font-size: 2.2rem; font-weight: 900; line-height: 1; margin-bottom: 0.6rem;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; opacity: 0.2;
     }
+    .pillar-body h3 { font-size: 1.08rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .pillar-body > p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.55; }
+    .feat { list-style: none; }
+    .feat li { font-size: 0.84rem; color: var(--text-secondary); padding: 0.3rem 0 0.3rem 1.2rem; position: relative; }
+    .feat li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-    /* ─── Problem ───────────────────────────────── */
-    .problem {
-      background: linear-gradient(180deg, var(--bg-dark) 0%, #0d1320 100%);
+    /* ─── BI ─────────────────────────────────── */
+    .bi { background: var(--bg-alt); }
+    .bi-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; margin-top: 3rem; }
+    .bi-img { height: 420px; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+    .bi-content h3 { font-size: 1.5rem; font-weight: 800; color: var(--text); margin-bottom: 0.6rem; }
+    .bi-content > p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1.6rem; line-height: 1.7; }
+    .bi-features { display: flex; flex-direction: column; gap: 1rem; }
+    .bi-feat {
+      display: flex; gap: 0.9rem; align-items: flex-start;
+      padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; transition: box-shadow 0.2s;
     }
+    .bi-feat:hover { box-shadow: var(--shadow-sm); }
+    .bi-feat h4 { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 0.15rem; }
+    .bi-feat p { font-size: 0.82rem; color: var(--text-dim); line-height: 1.5; }
 
-    .problem-flow {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      margin-top: 3rem;
-      position: relative;
-    }
-
-    .problem-step {
-      text-align: center;
-      padding: 2rem 1.2rem;
-      position: relative;
-    }
-
-    .problem-step::after {
-      content: '→';
-      position: absolute;
-      right: -0.6rem;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 1.5rem;
-      color: var(--accent-dim);
-      font-weight: 300;
-    }
-
-    .problem-step:last-child::after { display: none; }
-
-    .step-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
-      font-size: 1.5rem;
-    }
-
-    .step-icon.danger {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.25);
-    }
-
-    .step-icon.warning {
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-    }
-
-    .step-icon.neutral {
-      background: rgba(148, 163, 184, 0.1);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-    }
-
-    .problem-step h4 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-bright);
-      margin-bottom: 0.5rem;
-    }
-
-    .problem-step p {
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      line-height: 1.5;
-    }
-
-    /* ─── Solution Pillars ─────────────────────── */
-    .pillars {
-      background: #0d1320;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .pillar-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.2rem;
-      transition: border-color 0.3s, transform 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pillar-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--gradient-1);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .pillar-card:hover {
-      border-color: var(--accent-dim);
-      transform: translateY(-4px);
-    }
-
-    .pillar-card:hover::before { opacity: 1; }
-
-    .pillar-number {
-      font-size: 3rem;
-      font-weight: 900;
-      background: var(--gradient-1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      opacity: 0.3;
-      line-height: 1;
-      margin-bottom: 1rem;
-    }
-
-    .pillar-card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-bright);
-      margin-bottom: 0.8rem;
-    }
-
-    .pillar-card p {
-      font-size: 0.92rem;
-      color: var(--text-dim);
-      margin-bottom: 1.2rem;
-      line-height: 1.6;
-    }
-
-    .pillar-features {
-      list-style: none;
-    }
-
-    .pillar-features li {
-      font-size: 0.85rem;
-      color: var(--text);
-      padding: 0.4rem 0;
-      padding-left: 1.4rem;
-      position: relative;
-    }
-
-    .pillar-features li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.75rem;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    /* ─── SaaS Platform ────────────────────────────── */
-    .saas {
-      background: var(--bg-dark);
-      position: relative;
-    }
-
-    .saas::before {
-      content: '';
-      position: absolute;
-      top: 10%;
-      left: -10%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(129, 140, 248, 0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .saas-layout {
-      margin-top: 3rem;
-    }
-
-    .saas-main {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-    }
-
+    /* ─── SaaS ───────────────────────────────── */
+    .saas-main { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; margin-bottom: 1.5rem; }
     .saas-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.2rem;
-      transition: border-color 0.3s, transform 0.2s;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 2rem; transition: box-shadow 0.3s, transform 0.2s;
     }
-
-    .saas-card:hover {
-      border-color: var(--accent-dim);
-      transform: translateY(-3px);
+    .saas-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .saas-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+    .saas-card h3 { font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .saas-card > p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6; }
+    .doc-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 1.6rem 2rem;
     }
-
-    .saas-card-header {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 1rem;
+    .doc-bar h4 { font-size: 0.92rem; font-weight: 700; color: var(--text); margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+    .tag {
+      padding: 0.35rem 0.8rem; background: var(--accent-light);
+      border-radius: 50px; font-size: 0.8rem; color: var(--accent); font-weight: 500; white-space: nowrap;
     }
+    .doc-note { font-size: 0.83rem; color: var(--text-dim); font-style: italic; }
 
-    .saas-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--accent-glow);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      flex-shrink: 0;
+    /* ─── Verticals ──────────────────────────── */
+    .verticals { background: var(--bg-alt); }
+    .vert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+    .vert-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r);
+      overflow: hidden; transition: box-shadow 0.3s;
     }
-
-    .saas-card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-bright);
+    .vert-card:hover { box-shadow: var(--shadow-lg); }
+    .vert-img { height: 200px; overflow: hidden; }
+    .vert-body { padding: 1.8rem 2rem; }
+    .vert-body h3 { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+    .vert-body .sub { font-size: 0.84rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+    .vert-list { list-style: none; }
+    .vert-list li {
+      font-size: 0.88rem; color: var(--text-secondary); padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border-light);
+      display: flex; align-items: flex-start; gap: 0.6rem;
     }
+    .vert-list li:last-child { border-bottom: none; }
+    .vert-list .arr { color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 2px; }
 
-    .saas-card > p {
-      font-size: 0.92rem;
-      color: var(--text-dim);
-      line-height: 1.6;
-      margin-bottom: 1.2rem;
+    /* ─── Method ─────────────────────────────── */
+    .method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .m-step {
+      text-align: center; padding: 2rem 1.3rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r);
+      transition: box-shadow 0.2s;
     }
-
-    .saas-docs {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem 2.2rem;
+    .m-step:hover { box-shadow: var(--shadow); }
+    .m-num {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--grad); color: #fff;
+      font-weight: 800; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
     }
+    .m-step h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+    .m-step p { font-size: 0.84rem; color: var(--text-dim); line-height: 1.5; }
 
-    .saas-docs h4 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-bright);
-      margin-bottom: 1.2rem;
+    /* ─── Results ────────────────────────────── */
+    .results { background: var(--bg-alt); }
+    .res-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .res-card {
+      text-align: center; padding: 2rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r);
     }
-
-    .doc-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.2rem;
+    .res-num {
+      font-size: 2.8rem; font-weight: 900; line-height: 1.1; margin-bottom: 0.4rem;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
+    .res-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+    .res-card p { font-size: 0.8rem; color: var(--text-dim); }
 
-    .doc-tag {
-      padding: 0.4rem 0.9rem;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.15);
-      border-radius: 50px;
-      font-size: 0.82rem;
-      color: var(--accent);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .doc-note {
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      font-style: italic;
-    }
-
-    /* ─── Verticals ─────────────────────────────── */
-    .verticals {
-      background: var(--bg-dark);
-    }
-
-    .verticals-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      margin-top: 3rem;
-    }
-
-    .vertical-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      transition: border-color 0.3s;
-    }
-
-    .vertical-card:hover {
-      border-color: var(--accent-dim);
-    }
-
-    .vertical-icon {
-      font-size: 2rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .vertical-card h3 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--text-bright);
-      margin-bottom: 0.6rem;
-    }
-
-    .vertical-card .subtitle {
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 1.2rem;
-    }
-
-    .vertical-list {
-      list-style: none;
-    }
-
-    .vertical-list li {
-      font-size: 0.92rem;
-      color: var(--text);
-      padding: 0.55rem 0;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.5);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.7rem;
-    }
-
-    .vertical-list li:last-child { border-bottom: none; }
-
-    .vertical-list li .check {
-      color: var(--accent);
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* ─── Method ────────────────────────────────── */
-    .method {
-      background: #0d1320;
-    }
-
-    .method-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .method-step {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      position: relative;
-    }
-
-    .method-step-num {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--gradient-1);
-      color: var(--bg-dark);
-      font-weight: 800;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.2rem;
-    }
-
-    .method-step h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-bright);
-      margin-bottom: 0.5rem;
-    }
-
-    .method-step p {
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      line-height: 1.5;
-    }
-
-    /* ─── Results ───────────────────────────────── */
-    .results {
-      background: var(--bg-dark);
-    }
-
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .result-card {
-      text-align: center;
-      padding: 2rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-
-    .result-number {
-      font-size: 2.8rem;
-      font-weight: 900;
-      background: var(--gradient-1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
-    }
-
-    .result-card h4 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-bright);
-      margin-bottom: 0.3rem;
-    }
-
-    .result-card p {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-
-    /* ─── CTA Final ────────────────────────────── */
-    .cta-section {
-      padding: 6rem 0;
-      background: linear-gradient(180deg, #0d1320 0%, var(--bg-dark) 100%);
-      text-align: center;
-    }
-
+    /* ─── CTA ────────────────────────────────── */
+    .cta { padding: 6rem 0; text-align: center; }
     .cta-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 3.5rem;
-      max-width: 650px;
-      margin: 0 auto;
-      position: relative;
-      overflow: hidden;
+      background: var(--bg-alt); border: 1px solid var(--border); border-radius: 20px;
+      padding: 3.5rem; max-width: 650px; margin: 0 auto;
+      position: relative; overflow: hidden;
     }
+    .cta-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--grad); }
+    .cta-box h2 { font-size: 1.8rem; font-weight: 800; color: var(--text); margin-bottom: 0.8rem; }
+    .cta-box p { font-size: 1rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
 
-    .cta-box::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--gradient-1);
-    }
+    /* ─── Footer ─────────────────────────────── */
+    footer { padding: 2rem 0; border-top: 1px solid var(--border); text-align: center; }
+    footer p { font-size: 0.8rem; color: var(--text-dim); }
 
-    .cta-box h2 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--text-bright);
-      margin-bottom: 1rem;
-    }
-
-    .cta-box p {
-      font-size: 1rem;
-      color: var(--text-dim);
-      margin-bottom: 2rem;
-      line-height: 1.7;
-    }
-
-    .cta-contact {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.9rem 2.2rem;
-      background: var(--gradient-1);
-      color: var(--bg-dark);
-      font-weight: 700;
-      font-size: 1rem;
-      border-radius: 50px;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .cta-contact:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.3);
-    }
-
-    /* ─── Footer ────────────────────────────────── */
-    footer {
-      padding: 2rem 0;
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-
-    footer p {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-
-    /* ─── Responsive ────────────────────────────── */
+    /* ─── Responsive ─────────────────────────── */
     @media (max-width: 900px) {
-      .problem-flow,
-      .pillars-grid,
-      .method-steps,
-      .results-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .problem-step::after { display: none; }
+      .hero, .problem-layout, .bi-layout { grid-template-columns: 1fr; }
+      .hero-img { height: 300px; order: -1; }
+      .problem-img, .bi-img { height: 260px; }
+      .pillars-grid, .method-grid, .res-grid { grid-template-columns: 1fr 1fr; }
+      .saas-main { grid-template-columns: 1fr; }
     }
-
-    @media (max-width: 900px) {
-      .saas-main {
-        grid-template-columns: 1fr;
-      }
-    }
-
     @media (max-width: 600px) {
-      .problem-flow,
-      .pillars-grid,
-      .verticals-grid,
-      .method-steps,
-      .results-grid,
-      .saas-main {
-        grid-template-columns: 1fr;
-      }
-
-      .hero h1 { font-size: 2.2rem; }
+      .pillars-grid, .vert-grid, .method-grid, .res-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
       section { padding: 4rem 0; }
       .nav-links { display: none; }
+      .stitle { font-size: 1.8rem; }
     }
 
-    /* ─── Animations ────────────────────────────── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-content { animation: fadeUp 0.8s ease-out; }
-
-    .pillar-card, .vertical-card, .method-step, .result-card {
-      animation: fadeUp 0.6s ease-out both;
-    }
-
-    .pillar-card:nth-child(2), .method-step:nth-child(2), .result-card:nth-child(2) { animation-delay: 0.1s; }
-    .pillar-card:nth-child(3), .method-step:nth-child(3), .result-card:nth-child(3) { animation-delay: 0.2s; }
-    .method-step:nth-child(4), .result-card:nth-child(4) { animation-delay: 0.3s; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .hero > * { animation: fadeUp 0.7s ease-out both; }
+    .hero > *:nth-child(2) { animation-delay: 0.1s; }
   </style>
 </head>
 <body>
 
-  <!-- ─── Nav ───────────────────────────────────── -->
+  <!-- Nav -->
   <nav>
     <div class="container">
       <a href="#" class="logo">
-        <!-- Edelweiss SVG -->
-        <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Center -->
-          <circle cx="50" cy="50" r="8" fill="#38bdf8"/>
-          <circle cx="50" cy="50" r="12" stroke="#38bdf8" stroke-width="1.5" opacity="0.4"/>
-          <!-- Petals - top -->
-          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#38bdf8" opacity="0.7" transform="rotate(0 50 50)"/>
-          <!-- Petals - rotated -->
-          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#38bdf8" opacity="0.6" transform="rotate(51.4 50 50)"/>
-          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#38bdf8" opacity="0.6" transform="rotate(102.8 50 50)"/>
-          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#38bdf8" opacity="0.6" transform="rotate(154.3 50 50)"/>
-          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#38bdf8" opacity="0.6" transform="rotate(205.7 50 50)"/>
-          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#38bdf8" opacity="0.6" transform="rotate(257.1 50 50)"/>
-          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#38bdf8" opacity="0.6" transform="rotate(308.5 50 50)"/>
-          <!-- Inner dots -->
-          <circle cx="50" cy="37" r="2.5" fill="#e2e8f0" opacity="0.8"/>
-          <circle cx="62" cy="43" r="2.5" fill="#e2e8f0" opacity="0.8" transform="rotate(51.4 50 50)"/>
-          <circle cx="62" cy="43" r="2.5" fill="#e2e8f0" opacity="0.8" transform="rotate(102.8 50 50)"/>
-          <circle cx="62" cy="43" r="2.5" fill="#e2e8f0" opacity="0.8" transform="rotate(154.3 50 50)"/>
-          <circle cx="62" cy="43" r="2.5" fill="#e2e8f0" opacity="0.8" transform="rotate(205.7 50 50)"/>
-          <circle cx="62" cy="43" r="2.5" fill="#e2e8f0" opacity="0.8" transform="rotate(257.1 50 50)"/>
-          <circle cx="62" cy="43" r="2.5" fill="#e2e8f0" opacity="0.8" transform="rotate(308.5 50 50)"/>
+        <svg class="logo-icon" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="8" fill="#0f6fec"/>
+          <circle cx="50" cy="50" r="12" stroke="#0f6fec" stroke-width="1.5" opacity="0.3"/>
+          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#0f6fec" opacity="0.6"/>
+          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#0f6fec" opacity="0.5" transform="rotate(51.4 50 50)"/>
+          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#0f6fec" opacity="0.5" transform="rotate(102.8 50 50)"/>
+          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#0f6fec" opacity="0.5" transform="rotate(154.3 50 50)"/>
+          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#0f6fec" opacity="0.5" transform="rotate(205.7 50 50)"/>
+          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#0f6fec" opacity="0.5" transform="rotate(257.1 50 50)"/>
+          <ellipse cx="50" cy="28" rx="7" ry="16" fill="#0f6fec" opacity="0.5" transform="rotate(308.5 50 50)"/>
+          <circle cx="50" cy="37" r="2.5" fill="#7c3aed" opacity="0.7"/>
+          <circle cx="62" cy="43" r="2.5" fill="#7c3aed" opacity="0.7" transform="rotate(51.4 50 50)"/>
+          <circle cx="62" cy="43" r="2.5" fill="#7c3aed" opacity="0.7" transform="rotate(102.8 50 50)"/>
+          <circle cx="62" cy="43" r="2.5" fill="#7c3aed" opacity="0.7" transform="rotate(154.3 50 50)"/>
+          <circle cx="62" cy="43" r="2.5" fill="#7c3aed" opacity="0.7" transform="rotate(205.7 50 50)"/>
+          <circle cx="62" cy="43" r="2.5" fill="#7c3aed" opacity="0.7" transform="rotate(257.1 50 50)"/>
+          <circle cx="62" cy="43" r="2.5" fill="#7c3aed" opacity="0.7" transform="rotate(308.5 50 50)"/>
         </svg>
         <div class="logo-text">EW <span>MestrIA</span></div>
       </a>
       <div class="nav-links">
-        <a href="#problema" class="nav-link">El problema</a>
-        <a href="#solucion" class="nav-link">Solución</a>
-        <a href="#plataforma" class="nav-link">Plataforma</a>
-        <a href="#verticales" class="nav-link">Sectores</a>
-        <a href="#metodo" class="nav-link">Método</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
+        <a href="#problema">El problema</a>
+        <a href="#solucion">Solución</a>
+        <a href="#bi">Inteligencia</a>
+        <a href="#plataforma">Plataforma</a>
+        <a href="#sectores">Sectores</a>
+        <a href="#contacto">Contacto</a>
       </div>
     </div>
   </nav>
 
-  <!-- ─── Hero ──────────────────────────────────── -->
+  <!-- Hero -->
   <section class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          Data Intelligence · NPL & Real Estate Management
-        </div>
-        <h1>Del documento al dato.<br><span class="gradient-text">Del dato a la decisión.</span></h1>
-        <p>Transformamos la documentación masiva de carteras NPL y activos inmobiliarios en datos estructurados, validados y listos para automatizar tus procesos operativos y jurídicos.</p>
-        <a href="#solucion" class="hero-cta">
-          Descubre cómo
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+    <div>
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Data Intelligence · NPL & Real Estate Management
       </div>
+      <h1>Del documento al dato.<br><span class="grad-text">Del dato a la decisión.</span></h1>
+      <p>Transformamos documentación masiva de carteras NPL y activos inmobiliarios en datos estructurados, informes accionables y procesos automatizados.</p>
+      <a href="#solucion" class="btn">
+        Descubre cómo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Data analytics" class="img-cover">
     </div>
   </section>
 
-  <!-- ─── Problem ───────────────────────────────── -->
+  <!-- Problem -->
   <section class="problem" id="problema">
     <div class="container">
-      <div class="section-label">El problema</div>
-      <h2 class="section-title">Datos sucios paralizan<br>toda la cadena operativa</h2>
-      <p class="section-subtitle">En la gestión de carteras NPL y activos REO, cuando los datos entran mal, nada funciona bien. Ni la automatización, ni los informes, ni el compliance.</p>
+      <div class="label">El problema</div>
+      <h2 class="stitle">Datos sucios paralizan<br>toda la cadena operativa</h2>
+      <p class="sdesc">En la gestión de carteras NPL y activos REO, cuando los datos entran mal, nada funciona. Ni la automatización, ni los informes, ni el compliance.</p>
 
-      <div class="problem-flow">
-        <div class="problem-step">
-          <div class="step-icon neutral">📄</div>
-          <h4>Miles de documentos</h4>
-          <p>Notas Simples, CEEs, escrituras, contratos de préstamo y expedientes llegan en formatos heterogéneos e inestructurados</p>
+      <div class="problem-layout">
+        <div class="problem-img">
+          <img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=800&q=80" alt="Document stacks" class="img-cover">
         </div>
-        <div class="problem-step">
-          <div class="step-icon warning">⌨️</div>
-          <h4>Data entry manual</h4>
-          <p>Equipos cualificados dedicados a transcribir datos campo por campo — lento, costoso, propenso a errores críticos</p>
-        </div>
-        <div class="problem-step">
-          <div class="step-icon danger">💥</div>
-          <h4>CRM contaminado</h4>
-          <p>Duplicados, registros huérfanos, datos inconsistentes entre NPL y REO. No hay una fuente de verdad fiable</p>
-        </div>
-        <div class="problem-step">
-          <div class="step-icon danger">🚫</div>
-          <h4>Sin automatización</h4>
-          <p>Imposible automatizar procesos jurídicos u operativos si los datos base no son fiables. Riesgo legal creciente</p>
-        </div>
+        <ul class="problem-list">
+          <li class="problem-item">
+            <div class="icon-box slate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div>
+              <h4>Miles de documentos inestructurados</h4>
+              <p>Notas Simples, CEEs, escrituras y contratos de préstamo llegan en PDFs escaneados, formatos heterogéneos y data rooms caóticas</p>
+            </div>
+          </li>
+          <li class="problem-item">
+            <div class="icon-box amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h4>Data entry manual insostenible</h4>
+              <p>Equipos cualificados transcribiendo campo por campo — lento, costoso, y con una tasa de error inaceptable a escala</p>
+            </div>
+          </li>
+          <li class="problem-item">
+            <div class="icon-box red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <h4>CRM contaminado, sin fuente de verdad</h4>
+              <p>Duplicados, registros huérfanos, inconsistencias entre NPL y REO. Dashboards que nadie confía</p>
+            </div>
+          </li>
+          <li class="problem-item">
+            <div class="icon-box red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+            </div>
+            <div>
+              <h4>Automatización imposible</h4>
+              <p>No puedes automatizar procesos jurídicos ni operativos sobre datos que no son fiables. El riesgo legal crece</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ─── Solution Pillars ──────────────────────── -->
+  <!-- Solution Pillars -->
   <section class="pillars" id="solucion">
     <div class="container">
-      <div class="section-label">La solución</div>
-      <h2 class="section-title">Tres pilares para convertir<br><span class="gradient-text">documentos en ventaja operativa</span></h2>
-      <p class="section-subtitle">No vendemos software. Diseñamos e implementamos la arquitectura de datos que la gestión de tu cartera NPL o inmobiliaria necesita.</p>
+      <div class="label">La solución</div>
+      <h2 class="stitle">Tres pilares para convertir<br><span class="grad-text">documentos en ventaja operativa</span></h2>
+      <p class="sdesc">No vendemos software. Diseñamos la arquitectura de datos que la gestión de tu cartera necesita.</p>
 
       <div class="pillars-grid">
-        <div class="pillar-card">
-          <div class="pillar-number">01</div>
-          <h3>Extracción inteligente</h3>
-          <p>Modelos de lenguaje natural entrenados para comprender documentación jurídica, financiera e inmobiliaria española.</p>
-          <ul class="pillar-features">
-            <li>Notas Simples: titularidad, cargas, CRU, IDUFIR, usufructos</li>
-            <li>Documentación NPL: contratos de préstamo, cédulas, garantías hipotecarias</li>
-            <li>Certificados Energéticos: calificación, consumo, emisiones, caducidad</li>
-            <li>Procesamiento masivo — miles de documentos por lote</li>
-          </ul>
+        <div class="pillar">
+          <div class="pillar-img">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80" alt="AI data extraction" class="img-cover">
+          </div>
+          <div class="pillar-body">
+            <div class="pillar-num">01</div>
+            <h3>Extracción inteligente</h3>
+            <p>IA entrenada para documentación jurídica, financiera e inmobiliaria española.</p>
+            <ul class="feat">
+              <li>Notas Simples: titularidad, cargas, CRU, IDUFIR</li>
+              <li>NPL: contratos de préstamo, garantías hipotecarias</li>
+              <li>CEEs: calificación, consumo, emisiones, caducidad</li>
+              <li>Procesamiento masivo por lotes</li>
+            </ul>
+          </div>
         </div>
-
-        <div class="pillar-card">
-          <div class="pillar-number">02</div>
-          <h3>Validación y auditoría</h3>
-          <p>Cada dato extraído se valida, reconcilia y queda vinculado a su fuente original con trazabilidad completa.</p>
-          <ul class="pillar-features">
-            <li>Reconciliación de entidades por referencia catastral</li>
-            <li>Deduplicación difusa (fuzzy matching) en CRM existente</li>
-            <li>Normalización de direcciones contra Catastro y cartografía</li>
-            <li>Audit trail: del campo en CRM al párrafo exacto en el PDF</li>
-          </ul>
+        <div class="pillar">
+          <div class="pillar-img">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="Data validation" class="img-cover">
+          </div>
+          <div class="pillar-body">
+            <div class="pillar-num">02</div>
+            <h3>Validación y auditoría</h3>
+            <p>Cada dato se valida, reconcilia y vincula a su fuente original.</p>
+            <ul class="feat">
+              <li>Reconciliación por referencia catastral</li>
+              <li>Deduplicación difusa en CRM existente</li>
+              <li>Normalización contra Catastro oficial</li>
+              <li>Audit trail: CRM → párrafo del PDF</li>
+            </ul>
+          </div>
         </div>
-
-        <div class="pillar-card">
-          <div class="pillar-number">03</div>
-          <h3>Automatización operativa</h3>
-          <p>Con datos limpios, los procesos se automatizan. Alertas, workflows y decisiones basadas en datos reales.</p>
-          <ul class="pillar-features">
-            <li>Semáforo jurídico: bloqueo automático ante cargas de riesgo</li>
-            <li>Alertas de caducidad de certificados y documentos</li>
-            <li>Workflows de boarding acelerado de nuevas carteras</li>
-            <li>Dashboards operativos fiables para toma de decisiones</li>
-          </ul>
+        <div class="pillar">
+          <div class="pillar-img">
+            <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=600&q=80" alt="Automation" class="img-cover">
+          </div>
+          <div class="pillar-body">
+            <div class="pillar-num">03</div>
+            <h3>Automatización operativa</h3>
+            <p>Con datos limpios, los procesos se automatizan sobre datos reales.</p>
+            <ul class="feat">
+              <li>Semáforo jurídico ante cargas de riesgo</li>
+              <li>Alertas de caducidad documental</li>
+              <li>Boarding acelerado de carteras</li>
+              <li>Dashboards operativos fiables</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── SaaS Platform ─────────────────────────── -->
+  <!-- Business Intelligence -->
+  <section class="bi" id="bi">
+    <div class="container">
+      <div class="label">Business Intelligence</div>
+      <h2 class="stitle">Datos que hablan.<br><span class="grad-text">Informes que deciden.</span></h2>
+      <p class="sdesc">No basta con extraer datos. Los convertimos en inteligencia accionable para tu negocio.</p>
+
+      <div class="bi-layout">
+        <div class="bi-content">
+          <h3>De la cartera al informe ejecutivo</h3>
+          <p>Cuadros de mando, informes de riesgo y análisis de cartera listos para inversores, reguladores o comités internos.</p>
+
+          <div class="bi-features">
+            <div class="bi-feat">
+              <div class="icon-box blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <div>
+                <h4>Dashboards de cartera en tiempo real</h4>
+                <p>Estado jurídico, energético y operativo de cada activo con filtros avanzados</p>
+              </div>
+            </div>
+            <div class="bi-feat">
+              <div class="icon-box purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <div>
+                <h4>Informes de due diligence automatizados</h4>
+                <p>Situación registral, cargas y riesgos — listos para auditoría o proceso jurídico</p>
+              </div>
+            </div>
+            <div class="bi-feat">
+              <div class="icon-box green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div>
+                <h4>Segmentación y scoring de activos</h4>
+                <p>Clasificación por riesgo jurídico, eficiencia energética y oportunidad de monetización</p>
+              </div>
+            </div>
+            <div class="bi-feat">
+              <div class="icon-box amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div>
+                <h4>Reporting para inversores y reguladores</h4>
+                <p>KPIs de cartera, progreso de gestión y cumplimiento normativo periódico</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bi-img">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="BI dashboard" class="img-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SaaS Platform -->
   <section class="saas" id="plataforma">
     <div class="container">
-      <div class="section-label">Plataforma</div>
-      <h2 class="section-title">MestrIA Autoservicio:<br><span class="gradient-text">sube documentos, recibe datos</span></h2>
-      <p class="section-subtitle">Sin integración IT. Sin proyectos largos. Accede a la plataforma, sube tus documentos y recibe los datos extraídos en el formato que necesites.</p>
+      <div class="label">Plataforma</div>
+      <h2 class="stitle">MestrIA Autoservicio:<br><span class="grad-text">sube documentos, recibe datos</span></h2>
+      <p class="sdesc">Sin integración IT. Sin proyectos largos. Accede, sube tus documentos y recibe datos extraídos en tu formato.</p>
 
-      <div class="saas-layout">
-        <div class="saas-main">
-          <div class="saas-card">
-            <div class="saas-card-header">
-              <div class="saas-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-              </div>
-              <h3>Modo Manual</h3>
+      <div class="saas-main">
+        <div class="saas-card">
+          <div class="saas-header">
+            <div class="icon-box blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             </div>
-            <p>Sube PDFs directamente desde el navegador. Arrastra y suelta uno o cientos de documentos. Recibe los datos extraídos en minutos.</p>
-            <ul class="pillar-features">
-              <li>Interfaz web — sin instalación, sin IT</li>
-              <li>Carga individual o por lotes</li>
-              <li>Resultados en Excel, CSV, JSON o tu formato</li>
-              <li>Descarga directa o envío por email</li>
-            </ul>
+            <h3>Modo Manual</h3>
           </div>
-
-          <div class="saas-card">
-            <div class="saas-card-header">
-              <div class="saas-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14a1 1 0 01-.78-1.63l9.9-10.2a.5.5 0 01.86.46l-1.92 6.02A1 1 0 0013 10h7a1 1 0 01.78 1.63l-9.9 10.2a.5.5 0 01-.86-.46l1.92-6.02A1 1 0 0011 14H4z"/></svg>
-              </div>
-              <h3>Modo Batch / Integración</h3>
+          <p>Sube PDFs desde el navegador. Arrastra y suelta uno o cientos de documentos.</p>
+          <ul class="feat">
+            <li>Interfaz web — sin instalación, sin IT</li>
+            <li>Carga individual o por lotes masivos</li>
+            <li>Resultados en Excel, CSV, JSON</li>
+            <li>Descarga directa o envío por email</li>
+          </ul>
+        </div>
+        <div class="saas-card">
+          <div class="saas-header">
+            <div class="icon-box purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             </div>
-            <p>Para volúmenes grandes o flujos automatizados. Conecta tu sistema directamente con MestrIA.</p>
-            <ul class="pillar-features">
-              <li>API REST para integración directa</li>
-              <li>SFTP para cargas masivas programadas</li>
-              <li>Webhooks para notificación en tiempo real</li>
-              <li>Respuesta estructurada lista para tu CRM/ERP</li>
-            </ul>
+            <h3>Modo Batch / Integración</h3>
           </div>
+          <p>Para volúmenes grandes o flujos automatizados. Conecta tu sistema directamente.</p>
+          <ul class="feat">
+            <li>API REST para integración directa</li>
+            <li>SFTP para cargas masivas programadas</li>
+            <li>Webhooks en tiempo real</li>
+            <li>Respuesta estructurada para CRM/ERP</li>
+          </ul>
         </div>
+      </div>
 
-        <div class="saas-docs">
-          <h4>Tipos de documento soportados</h4>
-          <div class="doc-tags">
-            <span class="doc-tag">Notas Simples</span>
-            <span class="doc-tag">Certificados Energéticos</span>
-            <span class="doc-tag">Averiguaciones Patrimoniales</span>
-            <span class="doc-tag">Contratos de crédito al consumo</span>
-            <span class="doc-tag">Escrituras de compraventa</span>
-            <span class="doc-tag">Contratos de préstamo hipotecario</span>
-            <span class="doc-tag">Cédulas de habitabilidad</span>
-            <span class="doc-tag">Tasaciones</span>
-            <span class="doc-tag">Certificados de deuda</span>
-            <span class="doc-tag">Pólizas de seguro</span>
-          </div>
-          <p class="doc-note">¿Necesitas un tipo de documento que no está en la lista? Lo incorporamos en días.</p>
+      <div class="doc-bar">
+        <h4>Tipos de documento soportados</h4>
+        <div class="tags">
+          <span class="tag">Notas Simples</span>
+          <span class="tag">Certificados Energéticos</span>
+          <span class="tag">Averiguaciones Patrimoniales</span>
+          <span class="tag">Contratos de crédito al consumo</span>
+          <span class="tag">Escrituras de compraventa</span>
+          <span class="tag">Contratos de préstamo hipotecario</span>
+          <span class="tag">Cédulas de habitabilidad</span>
+          <span class="tag">Tasaciones</span>
+          <span class="tag">Certificados de deuda</span>
+          <span class="tag">Pólizas de seguro</span>
         </div>
+        <p class="doc-note">¿Necesitas un tipo de documento que no está? Lo incorporamos en días.</p>
       </div>
     </div>
   </section>
 
-  <!-- ─── Verticals ─────────────────────────────── -->
-  <section class="verticals" id="verticales">
+  <!-- Verticals -->
+  <section class="verticals" id="sectores">
     <div class="container">
-      <div class="section-label">Sectores</div>
-      <h2 class="section-title">Especialistas en el ciclo completo:<br><span class="gradient-text">NPL Management & Real Estate</span></h2>
+      <div class="label">Sectores</div>
+      <h2 class="stitle">Especialistas en el ciclo completo:<br><span class="grad-text">NPL Management & Real Estate</span></h2>
 
-      <div class="verticals-grid">
-        <div class="vertical-card">
-          <div class="vertical-icon">⚖️</div>
-          <h3>Despachos de abogados</h3>
-          <div class="subtitle">Extracción documental y automatización de procesos legales</div>
-          <ul class="vertical-list">
-            <li><span class="check">→</span> Extracción masiva de Notas Simples, escrituras y documentación hipotecaria</li>
-            <li><span class="check">→</span> Detección automática de cargas, embargos y situaciones registrales complejas</li>
-            <li><span class="check">→</span> Automatización de informes de due diligence para carteras NPL y REO</li>
-            <li><span class="check">→</span> Preparación documental para ejecuciones hipotecarias, concursos y procesos judiciales</li>
-            <li><span class="check">→</span> Integración directa con los sistemas de gestión del despacho</li>
-          </ul>
+      <div class="vert-grid">
+        <div class="vert-card">
+          <div class="vert-img">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80" alt="Legal office" class="img-cover">
+          </div>
+          <div class="vert-body">
+            <h3>Despachos de abogados</h3>
+            <div class="sub">Extracción documental y automatización legal</div>
+            <ul class="vert-list">
+              <li><span class="arr">→</span> Extracción masiva de Notas Simples, escrituras y documentación hipotecaria</li>
+              <li><span class="arr">→</span> Detección automática de cargas, embargos y situaciones registrales</li>
+              <li><span class="arr">→</span> Informes de due diligence automatizados para carteras NPL y REO</li>
+              <li><span class="arr">→</span> Preparación documental para ejecuciones y procesos judiciales</li>
+              <li><span class="arr">→</span> Integración con sistemas de gestión del despacho</li>
+            </ul>
+          </div>
         </div>
-
-        <div class="vertical-card">
-          <div class="vertical-icon">🏢</div>
-          <h3>Servicers y gestoras de activos</h3>
-          <div class="subtitle">Boarding de carteras · Análisis de activos · Integración CRM</div>
-          <ul class="vertical-list">
-            <li><span class="check">→</span> Boarding acelerado de macrocarteras NPL y REO — de Data Room a CRM en días</li>
-            <li><span class="check">→</span> Reconciliación y limpieza de datos maestros (Golden Record)</li>
-            <li><span class="check">→</span> Preparación y análisis de activos para proceso jurídico o comercialización</li>
-            <li><span class="check">→</span> Integración de datos documentales en el CRM del cliente (Salesforce, SAP, propietario)</li>
-            <li><span class="check">→</span> Monetización de datos energéticos (CAEs) y compliance regulatorio</li>
-          </ul>
+        <div class="vert-card">
+          <div class="vert-img">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt="Corporate buildings" class="img-cover">
+          </div>
+          <div class="vert-body">
+            <h3>Servicers y gestoras de activos</h3>
+            <div class="sub">Boarding · Análisis de activos · Integración CRM</div>
+            <ul class="vert-list">
+              <li><span class="arr">→</span> Boarding acelerado de macrocarteras NPL y REO — Data Room a CRM en días</li>
+              <li><span class="arr">→</span> Reconciliación y limpieza de datos maestros (Golden Record)</li>
+              <li><span class="arr">→</span> Análisis de activos para proceso jurídico o comercialización</li>
+              <li><span class="arr">→</span> Integración en CRM del cliente (Salesforce, SAP, propietario)</li>
+              <li><span class="arr">→</span> Monetización de datos energéticos (CAEs) y compliance</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── Method ────────────────────────────────── -->
+  <!-- Method -->
   <section class="method" id="metodo">
     <div class="container">
-      <div class="section-label">Cómo trabajamos</div>
-      <h2 class="section-title">Un proceso diseñado para resultados,<br>no para facturar horas</h2>
-      <p class="section-subtitle">Trabajamos con un número limitado de clientes para garantizar dedicación completa y resultados medibles en cada proyecto.</p>
+      <div class="label">Cómo trabajamos</div>
+      <h2 class="stitle">Resultados, no horas facturadas</h2>
+      <p class="sdesc">Trabajamos con un número limitado de clientes para garantizar dedicación completa y resultados medibles.</p>
 
-      <div class="method-steps">
-        <div class="method-step">
-          <div class="method-step-num">1</div>
+      <div class="method-grid">
+        <div class="m-step">
+          <div class="m-num">1</div>
           <h4>Diagnóstico</h4>
-          <p>Analizamos tu flujo documental actual, la calidad de los datos en tu CRM y los cuellos de botella operativos</p>
+          <p>Analizamos tu flujo documental, calidad de datos y cuellos de botella</p>
         </div>
-        <div class="method-step">
-          <div class="method-step-num">2</div>
+        <div class="m-step">
+          <div class="m-num">2</div>
           <h4>Diseño</h4>
-          <p>Arquitectura de extracción y reconciliación a medida, adaptada a tus documentos y sistemas existentes</p>
+          <p>Arquitectura a medida adaptada a tus documentos y sistemas</p>
         </div>
-        <div class="method-step">
-          <div class="method-step-num">3</div>
+        <div class="m-step">
+          <div class="m-num">3</div>
           <h4>Implementación</h4>
-          <p>Despliegue progresivo con validación humana en cada fase. Empezamos con un piloto acotado y escalamos</p>
+          <p>Piloto acotado con validación humana, después escalamos</p>
         </div>
-        <div class="method-step">
-          <div class="method-step-num">4</div>
+        <div class="m-step">
+          <div class="m-num">4</div>
           <h4>Operación</h4>
-          <p>Automatización en producción con monitorización continua, ajuste de modelos y soporte dedicado</p>
+          <p>Producción con monitorización continua y soporte dedicado</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── Results ───────────────────────────────── -->
+  <!-- Results -->
   <section class="results">
     <div class="container">
-      <div class="section-label">Impacto</div>
-      <h2 class="section-title">Resultados que transforman operaciones</h2>
-
-      <div class="results-grid">
-        <div class="result-card">
-          <div class="result-number">-80%</div>
+      <div class="label">Impacto</div>
+      <h2 class="stitle">Resultados que transforman operaciones</h2>
+      <div class="res-grid">
+        <div class="res-card">
+          <div class="res-num">-80%</div>
           <h4>Tiempo de boarding</h4>
-          <p>En el alta de nuevas carteras de activos</p>
+          <p>Alta de nuevas carteras</p>
         </div>
-        <div class="result-card">
-          <div class="result-number">99.5%</div>
-          <h4>Precisión de datos</h4>
-          <p>Extracción validada con trazabilidad completa</p>
+        <div class="res-card">
+          <div class="res-num">99.5%</div>
+          <h4>Precisión</h4>
+          <p>Extracción validada</p>
         </div>
-        <div class="result-card">
-          <div class="result-number">100%</div>
+        <div class="res-card">
+          <div class="res-num">100%</div>
           <h4>Auditable</h4>
-          <p>Cada dato vinculado a su fuente documental original</p>
+          <p>Trazabilidad completa</p>
         </div>
-        <div class="result-card">
-          <div class="result-number">0</div>
+        <div class="res-card">
+          <div class="res-num">0</div>
           <h4>Data entry manual</h4>
-          <p>Elimina la transcripción humana de documentos</p>
+          <p>Cero transcripción humana</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── CTA ───────────────────────────────────── -->
-  <section class="cta-section" id="contacto">
+  <!-- CTA -->
+  <section class="cta" id="contacto">
     <div class="container">
       <div class="cta-box">
         <h2>¿Hablamos de tu cartera?</h2>
         <p>Evaluamos tu caso sin compromiso. Si podemos aportar valor, te mostramos cómo. Si no, te lo decimos directamente.</p>
-        <a href="mailto:carlos@edelwyss.com" class="cta-contact">
+        <a href="mailto:carlos@edelwyss.com" class="btn">
           Solicitar evaluación
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ─── Footer ────────────────────────────────── -->
   <footer>
-    <div class="container">
-      <p>© 2026 EW MestrIA · Edelwyss Data Intelligence · Madrid</p>
-    </div>
+    <div class="container"><p>© 2026 EW MestrIA · Edelwyss Data Intelligence · Madrid</p></div>
   </footer>
 
 </body>
